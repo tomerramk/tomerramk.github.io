@@ -1,0 +1,97 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import ArticleCard from "../components/ArticleCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { url } from "../lib/url";
+import { getSiteSettings } from "../lib/settings";
+import { Icon } from "astro-icon/components";
+
+const settings = await getSiteSettings();
+
+const homeEntry = await getEntry("home", "home");
+if (!homeEntry) {
+	throw new Error("Missing src/content/home.md");
+}
+const { Content: HomeIntro } = await render(homeEntry);
+
+const allProjects = (await getCollection("projects")).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const featured = allProjects.filter((p) => p.data.featured);
+const showcase = (featured.length > 0 ? featured : allProjects).slice(0, 3);
+
+const recentArticles = (await getCollection("articles"))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+	.slice(0, 4);
+---
+
+<BaseLayout title={settings.title} description={settings.description}>
+	<section>
+		<h1 class="font-bold text-balance">
+			Hi, I&rsquo;m {settings.firstName}.
+		</h1>
+		<div
+			class="mt-4 measure text-fluid-lg leading-relaxed text-muted [&>p+p]:mt-4"
+		>
+			<HomeIntro />
+		</div>
+
+		<div class="mt-6 flex flex-wrap items-center gap-1">
+			<a
+				href={url("/projects")}
+				class="tap-target rounded-full bg-accent px-5 text-sm font-medium text-accent-contrast no-underline transition-opacity hover:opacity-90"
+			>
+				See the work
+				<Icon name="mdi:arrow-right" class="ml-2 size-5" />
+			</a>
+		</div>
+	</section>
+
+	{
+		showcase.length > 0 && (
+			<section class="mt-16" aria-labelledby="featured-heading">
+				<div class="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+					<h2 id="featured-heading" class="m-0">
+						Featured projects
+					</h2>
+					<a
+						href={url("/projects")}
+						class="-mr-2 tap-target px-2 text-sm text-muted no-underline hover:text-fg hover:underline"
+					>
+						All projects &rarr;
+					</a>
+				</div>
+
+				<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+					{showcase.map((project, i) => (
+						<ProjectCard project={project} eager={i === 0} index={i} />
+					))}
+				</div>
+			</section>
+		)
+	}
+
+	{
+		recentArticles.length > 0 && (
+			<section class="mt-16" aria-labelledby="recent-heading">
+				<div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+					<h2 id="recent-heading" class="m-0">
+						Recent writing
+					</h2>
+					<a
+						href={url("/articles")}
+						class="-mr-2 tap-target px-2 text-sm text-muted no-underline hover:text-fg hover:underline"
+					>
+						All articles &rarr;
+					</a>
+				</div>
+
+				{recentArticles.map((article, i) => (
+					<ArticleCard article={article} index={i} />
+				))}
+			</section>
+		)
+	}
+</BaseLayout>

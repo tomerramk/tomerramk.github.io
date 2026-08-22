@@ -1,0 +1,39 @@
+---
+import { url } from "../lib/url";
+import { getSiteSettings } from "../lib/settings";
+
+const year = new Date().getFullYear();
+const settings = await getSiteSettings();
+---
+
+<footer class="mt-20 border-t border-border safe-bottom">
+	<div
+		class="container-site flex flex-col gap-4 py-8 safe-x text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
+	>
+		<p class="m-0">&copy; {year} {settings.fullName}</p>
+
+		<ul class="-mx-2 flex flex-wrap items-center gap-1">
+			{
+				settings.socialLinks.map((item) => (
+					<li>
+						<a
+							href={item.href}
+							rel="me noopener"
+							class="tap-target rounded-md px-2 no-underline transition-colors hover:bg-surface hover:text-fg"
+						>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+			<li>
+				<a
+					href={url("/rss.xml")}
+					class="tap-target rounded-md px-2 no-underline transition-colors hover:bg-surface hover:text-fg"
+				>
+					RSS
+				</a>
+			</li>
+		</ul>
+	</div>
+</footer>

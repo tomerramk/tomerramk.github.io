@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "../../components/ProjectCard.astro";
+import TagFilter from "../../components/TagFilter";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects")).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const tags = [...new Set(projects.flatMap((p) => p.data.tags ?? []))].sort(
+	(a, b) => a.localeCompare(b),
+);
+---
+
+<BaseLayout
+	title="Projects"
+	description="Things I have built — web apps, tools, and experiments."
+>
+	<h1 class="font-bold">Projects</h1>
+	{
+		projects.length === 0 ? (
+			<p class="measure text-muted">No projects yet.</p>
+		) : (
+			<>
+				<p class="mt-3 mb-8 measure text-muted">
+					{projects.length} project{projects.length === 1 ? "" : "s"}
+				</p>
+
+				<TagFilter client:visible tags={tags} />
+
+				<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+					{projects.map((project, i) => (
+						<ProjectCard project={project} eager={i < 2} index={i} />
+					))}
+				</div>
+			</>
+		)
+	}
+</BaseLayout>

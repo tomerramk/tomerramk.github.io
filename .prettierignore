@@ -1,0 +1,15 @@
+dist/
+node_modules/
+.astro/
+package-lock.json
+
+# Copied from node_modules by scripts/sync-cms.mjs
+public/admin/sveltia-cms.js
+
+# Generated binary assets
+public/*.png
+src/assets/**
+
+# CMS-owned content. Sveltia writes these files; letting prettier
+# reformat them creates diff noise and fights the CMS on every save.
+src/content/

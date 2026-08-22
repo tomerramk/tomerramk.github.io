@@ -1,0 +1,28 @@
+{
+	"printWidth": 80,
+	"singleQuote": false,
+	"trailingComma": "all",
+	"useTabs": true,
+	"tabWidth": 2,
+	"semi": true,
+	"bracketSpacing": true,
+	"arrowParens": "always",
+	"endOfLine": "lf",
+	"plugins": ["prettier-plugin-astro", "prettier-plugin-tailwindcss"],
+	"tailwindStylesheet": "./src/styles/global.css",
+	"tailwindFunctions": ["clsx", "cva"],
+	"overrides": [
+		{
+			"files": "*.astro",
+			"options": { "parser": "astro" }
+		},
+		{
+			"files": ["*.md", "*.mdx"],
+			"options": { "proseWrap": "always" }
+		},
+		{
+			"files": "*.yml",
+			"options": { "singleQuote": false }
+		}
+	]
+}

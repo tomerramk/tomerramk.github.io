@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import ArticleCard from "../../components/ArticleCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const articles = (await getCollection("articles")).sort(
+	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout
+	title="Articles"
+	description="Writing on software, systems, and the web."
+>
+	<h1 class="font-bold">Articles</h1>
+	{articles.map((article, i) => <ArticleCard article={article} index={i} />)}
+
+	{articles.length === 0 && <p class="text-muted">Nothing published yet.</p>}
+</BaseLayout>

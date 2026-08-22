@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="16" fill="#1A1A1A"/>
+  <text x="16" y="17" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="17"
+        font-weight="600" fill="#fafafa" text-anchor="middle" dominant-baseline="central">T</text>
+</svg>

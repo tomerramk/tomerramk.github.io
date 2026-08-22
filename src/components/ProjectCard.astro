@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from "astro:content";
+import CoverImage from "./CoverImage.astro";
+import FormattedDate from "./FormattedDate.astro";
+import { url } from "../lib/url";
+
+interface Props {
+	project: CollectionEntry<"projects">;
+	eager?: boolean;
+	index?: number;
+}
+
+const { project, eager = false, index = 0 } = Astro.props;
+const { title, description, date, tags, link, repo, coverImage } = project.data;
+const href = url(`/projects/${project.id}`);
+
+const animationDelay = `${Math.min(index, 8) * 45}ms`;
+---
+
+<article
+	data-project-card
+	data-tags={(tags ?? []).join("|")}
+	class="group relative flex h-full animate-fade-in-up flex-col gap-3 rounded-xl border border-border bg-bg p-4 transition-colors focus-within:border-fg/40 hover:border-fg/25"
+	style={`animation-delay: ${animationDelay}`}
+>
+	<CoverImage
+		src={coverImage}
+		alt=""
+		title={title}
+		aspect="16 / 10"
+		loading={eager ? "eager" : "lazy"}
+		widths={[320, 480, 640, 960]}
+		sizes="(min-width: 1024px) 20rem, (min-width: 768px) 45vw, 92vw"
+	/>
+
+	<div class="flex flex-1 flex-col gap-2">
+		<h3 class="text-fluid-lg font-semibold">
+			<a
+				href={href}
+				class="no-underline after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:underline"
+			>
+				{title}
+			</a>
+		</h3>
+
+		<p class="m-0 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+
+		{
+			tags && tags.length > 0 && (
+				<ul class="flex flex-wrap gap-1.5">
+					{tags.map((tag) => (
+						<li class="rounded-full border border-border px-2 py-0.5 text-xs text-muted">
+							{tag}
+						</li>
+					))}
+				</ul>
+			)
+		}
+
+		<div
+			class="relative z-10 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-faint"
+		>
+			<FormattedDate date={date} />
+			{
+				link && (
+					<a
+						href={link}
+						rel="noopener noreferrer"
+						target="_blank"
+						class="-my-2 tap-target px-1 no-underline hover:text-fg hover:underline"
+					>
+						Live
+					</a>
+				)
+			}
+			{
+				repo && (
+					<a
+						href={repo}
+						rel="noopener noreferrer"
+						target="_blank"
+						class="-my-2 tap-target px-1 no-underline hover:text-fg hover:underline"
+					>
+						Source
+					</a>
+				)
+			}
+		</div>
+	</div>
+</article>

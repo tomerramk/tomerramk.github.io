@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<!-- The admin UI is used from a phone, so it gets the same viewport rule
+         as the site: initial-scale only, leaving pinch-zoom available. -->
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover"
+		/>
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Content Manager</title>
+		<link rel="icon" href="/apple-touch-icon.png" />
+		<style>
+			/* Shown only until the CMS bundle takes over the document. */
+			.boot {
+				font:
+					16px/1.6 ui-sans-serif,
+					system-ui,
+					sans-serif;
+				margin: 15vh auto 0;
+				max-width: 32rem;
+				padding: 0 1rem;
+				color: #555;
+				text-align: center;
+			}
+		</style>
+	</head>
+	<body>
+		<p class="boot">Loading the content manager&hellip;</p>
+
+		<!--
+      Sveltia CMS is served from this repo, not a CDN.
+
+      `npm run sync:cms` copies node_modules/@sveltia/cms/dist/sveltia-cms.js
+      here, and it runs automatically on `npm install`, `npm run dev`, and
+      `npm run build`. Two reasons this is worth the extra step:
+
+        1. This page holds a GitHub personal access token with write access to
+           the repo. Pulling 2MB of script from a third-party CDN into that
+           page is a supply-chain surface that self-hosting removes.
+        2. The version is pinned by package-lock.json, so the admin panel
+           cannot change under you between deploys.
+
+      The bundle self-initialises: it fetches ./config.yml, so there is no
+      init() call to make here. (If you ever need to configure it from JS
+      instead, the ESM build at dist/sveltia-cms.mjs exports `init`.)
+    -->
+		<script src="./sveltia-cms.js"></script>
+	</body>
+</html>

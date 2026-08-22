@@ -1,0 +1,16 @@
+# Site settings edited via the CMS singleton "Settings", or by hand here.
+main:
+  title: "Tomer"
+  description: "Developer portfolio and writing on software, systems, and the web."
+  firstName: "Tomer"
+  fullName: "Tomer Ramkovich"
+  socialLinks:
+    - label: "GitHub"
+      href: "https://github.com/tomerramk"
+      icon: "mdi:github"
+    - label: "LinkedIn"
+      href: "https://www.linkedin.com/in/tomer-ramkovich-0031152bb/"
+      icon: "mdi:linkedin"
+    - label: "Email"
+      href: "mailto:tomerramk@gmail.com"
+      icon: "mdi:email"

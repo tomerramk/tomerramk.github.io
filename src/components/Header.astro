@@ -1,0 +1,219 @@
+---
+import { Menu, X, CodeXml } from "lucide-astro";
+import { NAV_LINKS } from "../consts";
+import { isActive, url } from "../lib/url";
+import ThemeToggle from "./ThemeToggle";
+import { getSiteSettings } from "../lib/settings";
+import { Icon } from "astro-icon/components";
+
+const pathname = Astro.url.pathname;
+
+const settings = await getSiteSettings();
+---
+
+<header
+	class="sticky top-0 z-50 border-b border-border bg-bg/85 safe-top backdrop-blur supports-backdrop-filter:bg-bg/70"
+>
+	<div
+		class="container-site flex h-16 items-center justify-between gap-2 safe-x"
+	>
+		<div class="flex items-center gap-2">
+			<CodeXml size={24} class="size-6 text-fg" aria-hidden="true" />
+			<a
+				href={url("/")}
+				class="-ml-2 tap-target rounded-md px-2 text-base font-semibold tracking-tight no-underline"
+			>
+				tomerramk
+			</a>
+		</div>
+
+		<nav aria-label="Main" class="hidden md:block">
+			<ul class="flex items-center gap-1">
+				{
+					NAV_LINKS.map((item) => (
+						<li>
+							<a
+								href={url(item.href)}
+								aria-current={
+									isActive(item.href, pathname) ? "page" : undefined
+								}
+								class:list={[
+									"tap-target rounded-md px-3 text-sm no-underline transition-colors hover:bg-surface",
+									isActive(item.href, pathname)
+										? "font-medium text-fg"
+										: "text-muted hover:text-fg",
+								]}
+							>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="flex items-center gap-1">
+			{
+				settings.socialLinks
+					.filter((item) => item.label === "GitHub")
+					.map((item) => (
+						<a
+							href={item.href}
+							rel="me noopener"
+							aria-label={item.label}
+							class="tap-target rounded-md p-2 text-muted transition-colors hover:bg-surface hover:text-fg"
+						>
+							<Icon name={item.icon} class="size-6" />
+						</a>
+					))
+			}
+
+			<ThemeToggle client:idle />
+
+			<button
+				type="button"
+				id="nav-toggle"
+				class="tap-target rounded-md p-2 text-muted transition-colors hover:bg-surface hover:text-fg md:hidden"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				aria-label="Open menu"
+			>
+				<Menu id="nav-icon-open" size={20} class="h-5 w-5" aria-hidden="true" />
+				<X
+					id="nav-icon-close"
+					size={20}
+					class="hidden h-5 w-5"
+					aria-hidden="true"
+				/>
+			</button>
+		</div>
+	</div>
+
+	<nav
+		id="mobile-menu"
+		aria-label="Main"
+		hidden
+		class="border-t border-border bg-bg safe-bottom md:hidden"
+	>
+		<ul class="container-site py-2 safe-x">
+			{
+				NAV_LINKS.map((item) => (
+					<li>
+						<a
+							href={url(item.href)}
+							data-nav-link
+							aria-current={isActive(item.href, pathname) ? "page" : undefined}
+							class:list={[
+								"flex min-h-11 items-center rounded-md px-2 text-base no-underline transition-colors hover:bg-surface",
+								isActive(item.href, pathname)
+									? "font-medium text-fg"
+									: "text-muted hover:text-fg",
+							]}
+						>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</header>
+
+<script is:inline data-astro-rerun>
+	window.__headerNavAbort?.abort();
+	var controller = new AbortController();
+	window.__headerNavAbort = controller;
+	var signal = controller.signal;
+
+	var toggle = document.getElementById("nav-toggle");
+	var menu = document.getElementById("mobile-menu");
+	var iconOpen = document.getElementById("nav-icon-open");
+	var iconClose = document.getElementById("nav-icon-close");
+
+	if (toggle && menu && iconOpen && iconClose) {
+		var FOCUSABLE =
+			'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+		var lastFocused = null;
+
+		var isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+
+		function open() {
+			lastFocused = document.activeElement;
+			toggle.setAttribute("aria-expanded", "true");
+			toggle.setAttribute("aria-label", "Close menu");
+			menu.hidden = false;
+			iconOpen.classList.add("hidden");
+			iconClose.classList.remove("hidden");
+			document.body.style.overflow = "hidden";
+			var first = menu.querySelector(FOCUSABLE);
+			first?.focus();
+		}
+
+		function close(restoreFocus) {
+			toggle.setAttribute("aria-expanded", "false");
+			toggle.setAttribute("aria-label", "Open menu");
+			menu.hidden = true;
+			iconOpen.classList.remove("hidden");
+			iconClose.classList.add("hidden");
+			document.body.style.overflow = "";
+			if (restoreFocus !== false) (lastFocused ?? toggle).focus();
+		}
+
+		toggle.addEventListener("click", () => (isOpen() ? close() : open()));
+
+		document.addEventListener(
+			"keydown",
+			(event) => {
+				if (!isOpen()) return;
+
+				if (event.key === "Escape") {
+					event.preventDefault();
+					close();
+					return;
+				}
+
+				if (event.key !== "Tab") return;
+
+				var items = [
+					toggle,
+					...Array.from(menu.querySelectorAll(FOCUSABLE)),
+				].filter((el) => el.offsetParent !== null || el === toggle);
+
+				if (items.length === 0) return;
+				var first = items[0];
+				var last = items[items.length - 1];
+				var active = document.activeElement;
+
+				if (event.shiftKey && active === first) {
+					event.preventDefault();
+					last.focus();
+				} else if (!event.shiftKey && active === last) {
+					event.preventDefault();
+					first.focus();
+				}
+			},
+			{ signal },
+		);
+
+		menu.querySelectorAll("[data-nav-link]").forEach((link) => {
+			link.addEventListener("click", () => close(false));
+		});
+
+		document.addEventListener(
+			"astro:page-load",
+			() => {
+				if (isOpen()) close(false);
+			},
+			{ signal },
+		);
+
+		let desktop = window.matchMedia("(min-width: 48rem)");
+		desktop.addEventListener(
+			"change",
+			(event) => {
+				if (event.matches && isOpen()) close(false);
+			},
+			{ signal },
+		);
+	}
+</script>

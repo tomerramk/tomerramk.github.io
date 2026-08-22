@@ -1,0 +1,280 @@
+# Sveltia CMS configuration
+#
+# These fields mirror the zod schemas in src/content.config.ts. If you change a
+# field here, change it there too — the build validates content against zod, so
+# a mismatch shows up as a failed deploy rather than a broken page.
+#
+# Editor tip: this file has a JSON schema. In VS Code with the YAML extension,
+# the `yaml-language-server` line below gives you completion and validation.
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: tomerramk/tomerramk.github.io
+  branch: main
+  # Personal-access-token sign-in only. Removing `oauth` from this list is what
+  # lets the CMS work with no OAuth proxy and no Netlify — you paste a PAT at
+  # the login screen and it is stored in this browser only.
+  auth_methods:
+    - token
+  commit_messages:
+    create: "content({{collection}}): add {{slug}}"
+    update: "content({{collection}}): update {{slug}}"
+    delete: "content({{collection}}): remove {{slug}}"
+    uploadMedia: "content(media): upload {{path}}"
+    deleteMedia: "content(media): remove {{path}}"
+
+# Publishing writes straight to `main`, which triggers the deploy workflow.
+# Switch to `editorial_workflow` if you would rather review a PR first.
+publish_mode: simple
+
+site_url: https://tomerramk.github.io
+display_url: https://tomerramk.github.io
+logo_url: /apple-touch-icon.png
+
+# Where uploads land in the repo, and how they are referenced from Markdown.
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+media_libraries:
+  default:
+    config:
+      # Sveltia's built-in, client-side image optimisation. This runs in the
+      # browser *before* upload, so a 4MB photo taken on a phone is converted
+      # to WebP and capped at 2048px wide before a single byte is committed.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 2048
+        svg:
+          optimize: true
+      # Anything still over this after transformation is rejected outright.
+      max_file_size: 5242880
+
+# Singleton files: one editable form each, not a list of entries. Shown above
+# the folder-based collections in the sidebar. Every field here mirrors a
+# schema in src/content.config.ts — see the note at the top of that file.
+singletons:
+  - name: settings
+    label: Settings
+    file: src/content/settings.yaml
+    format: yaml
+    fields:
+      # Astro's file() loader needs a keyed object rather than one bare
+      # document to represent a single entry, so everything is nested one
+      # level under a fixed `main` key. This `object` widget is what makes
+      # Sveltia write that same shape to settings.yaml.
+      - name: main
+        label: Site
+        widget: object
+        collapsed: false
+        fields:
+          - name: title
+            label: Site title
+            widget: string
+            required: true
+            hint: Shown in the header, the browser tab, and OG cards.
+
+          - name: description
+            label: Site description
+            widget: text
+            required: true
+            hint: Fallback meta description and the RSS channel description.
+
+          - name: firstName
+            label: firstName name
+            widget: string
+            required: true
+            hint: Used in the footer copyright line and the home page heading.
+
+          - name: fullName
+            label: fullName name
+            widget: string
+            required: true
+            hint: Used in the footer copyright line and the home page heading.
+
+          - name: socialLinks
+            label: Social links
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - name: label
+                label: Label
+                widget: string
+                required: true
+              - name: href
+                label: URL
+                widget: string
+                required: true
+                hint: "Also accepts mailto: links."
+
+  - name: home
+    label: Home page
+    file: src/content/home.md
+    format: frontmatter
+    fields:
+      - name: body
+        label: Intro
+        widget: markdown
+        required: true
+        hint: Shown under the heading on the home page.
+
+  - name: about
+    label: About page
+    file: src/content/about.md
+    format: frontmatter
+    fields:
+      - name: skills
+        label: Skills
+        widget: list
+        required: false
+        summary: "{{fields.group}}"
+        fields:
+          - name: group
+            label: Group label
+            widget: string
+            required: true
+            hint: 'e.g. "Front end".'
+          - name: items
+            label: Items
+            widget: list
+            required: true
+            allow_add: true
+
+      - name: body
+        label: Bio
+        widget: markdown
+        required: true
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    delete: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{fields.title | slugify}}"
+    identifier_field: title
+    preview_path: projects/{{slug}}
+    summary: "{{title}} — {{date | date('YYYY-MM-DD')}}"
+    sortable_fields: [date, title]
+    view_filters:
+      - label: Featured
+        field: featured
+        pattern: true
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        required: true
+
+      - name: description
+        label: Description
+        widget: text
+        required: true
+        hint: One or two sentences. Used on cards, in search results, and in the OG tags.
+
+      - name: date
+        label: Date
+        widget: datetime
+        required: true
+        # Date only, written as YYYY-MM-DD so `z.coerce.date()` parses it
+        # without a timezone surprise.
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        picker_utc: true
+
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        allow_add: true
+        hint: Drives the tag filter on /projects.
+
+      - name: link
+        label: Live link
+        widget: string
+        required: false
+        pattern:
+          ["^https?://", "Must be a full URL starting with http:// or https://"]
+
+      - name: repo
+        label: Repository link
+        widget: string
+        required: false
+        pattern:
+          ["^https?://", "Must be a full URL starting with http:// or https://"]
+
+      - name: coverImage
+        label: Cover image
+        widget: image
+        required: false
+        choose_url: false
+        hint: Uploaded images are converted to WebP and capped at 2048px automatically.
+
+      - name: featured
+        label: Featured on the home page
+        widget: boolean
+        required: false
+        default: false
+
+      - name: body
+        label: Write-up
+        widget: markdown
+        required: false
+
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: src/content/articles
+    create: true
+    delete: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{fields.title | slugify}}"
+    identifier_field: title
+    preview_path: articles/{{slug}}
+    summary: "{{title}} — {{date | date('YYYY-MM-DD')}}"
+    sortable_fields: [date, title]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        required: true
+
+      - name: description
+        label: Description
+        widget: text
+        required: true
+        hint: The standfirst. Shown on the index, in the RSS feed, and in the OG tags.
+
+      - name: date
+        label: Published
+        widget: datetime
+        required: true
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        picker_utc: true
+
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        allow_add: true
+
+      - name: coverImage
+        label: Cover image
+        widget: image
+        required: false
+        choose_url: false
+
+      - name: body
+        label: Body
+        widget: markdown
+        required: true
