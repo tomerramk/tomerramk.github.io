@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Layout from "../layouts/Layout.astro";
 import { getSiteSettings } from "../lib/settings";
 import { Icon } from "astro-icon/components";
 
@@ -14,7 +14,7 @@ const { skills } = aboutEntry.data;
 const { Content: Bio } = await render(aboutEntry);
 ---
 
-<BaseLayout
+<Layout
 	title="About"
 	description={`About ${settings.firstName} - background, skills, and how to get in touch.`}
 >
@@ -66,4 +66,4 @@ const { Content: Bio } = await render(aboutEntry);
 			}
 		</ul>
 	</section>
-</BaseLayout>
+</Layout>

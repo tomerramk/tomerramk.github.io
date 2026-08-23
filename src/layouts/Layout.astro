@@ -95,6 +95,15 @@ const settings = await getSiteSettings();
 		/>
 
 		<ClientRouter />
+
+		<!-- Cloudflare Web Analytics -->
+		<script
+			is:inline
+			type="module"
+			src="https://static.cloudflareinsights.com/beacon.min.js"
+			data-cf-beacon='{"token": "ea22f988c79240ea8986ee0ca5f82274"}'
+		></script>
+		<!-- End Cloudflare Web Analytics -->
 	</head>
 
 	<body class="flex min-h-dvh flex-col">

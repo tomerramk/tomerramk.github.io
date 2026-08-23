@@ -34,17 +34,10 @@
 
       `npm run sync:cms` copies node_modules/@sveltia/cms/dist/sveltia-cms.js
       here, and it runs automatically on `npm install`, `npm run dev`, and
-      `npm run build`. Two reasons this is worth the extra step:
-
-        1. This page holds a GitHub personal access token with write access to
-           the repo. Pulling 2MB of script from a third-party CDN into that
-           page is a supply-chain surface that self-hosting removes.
-        2. The version is pinned by package-lock.json, so the admin panel
-           cannot change under you between deploys.
+      `npm run build`.
 
       The bundle self-initialises: it fetches ./config.yml, so there is no
-      init() call to make here. (If you ever need to configure it from JS
-      instead, the ESM build at dist/sveltia-cms.mjs exports `init`.)
+      init() call to make here.
     -->
 		<script src="./sveltia-cms.js"></script>
 	</body>

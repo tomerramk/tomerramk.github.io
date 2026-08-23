@@ -2,7 +2,7 @@
 import { getCollection, getEntry, render } from "astro:content";
 import ArticleCard from "../components/ArticleCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import Layout from "../layouts/Layout.astro";
 import { url } from "../lib/url";
 import { getSiteSettings } from "../lib/settings";
 import { Icon } from "astro-icon/components";
@@ -27,7 +27,7 @@ const recentArticles = (await getCollection("articles"))
 	.slice(0, 4);
 ---
 
-<BaseLayout title={settings.title} description={settings.description}>
+<Layout title={settings.title} description={settings.description}>
 	<section>
 		<h1 class="font-bold text-balance">
 			Hi, I&rsquo;m {settings.firstName}.
@@ -94,4 +94,4 @@ const recentArticles = (await getCollection("articles"))
 			</section>
 		)
 	}
-</BaseLayout>
+</Layout>

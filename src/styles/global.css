@@ -87,7 +87,7 @@
 }
 
 /* The entrance animation is a first-load flourish only.
-   `data-navigated` is set on <html> in BaseLayout.astro once a client-side
+   `data-navigated` is set on <html> in Layout.astro once a client-side
    navigation has happened; from then on the page transition itself provides
    the motion. Without this the two stack: cards start at opacity 0 inside the
    incoming page's transition snapshot, so the new page appears empty and the
@@ -245,7 +245,7 @@
 	padding-right: max(1rem, env(safe-area-inset-right, 0px));
 }
 
-/* Top-of-page navigation progress bar (see #nav-progress in BaseLayout.astro).
+/* Top-of-page navigation progress bar (see #nav-progress in Layout.astro).
    Width and opacity are plain CSS transitions, so the reduced-motion block
    above already makes them instant when that preference is set. */
 @utility nav-progress-track {
