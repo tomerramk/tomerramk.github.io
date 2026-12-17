@@ -382,3 +382,14 @@
 	white-space: nowrap;
 	border-width: 0;
 }
+
+/* Theme toggle: circle reveal */
+html.theme-transition * {
+	view-transition-name: none !important;
+}
+
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
