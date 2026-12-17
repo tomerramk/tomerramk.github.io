@@ -1,7 +1,9 @@
-# tomerramk.github.io
+# [tomerramk.github.io](https://tomerramk.github.io)
 
 Personal site and portfolio, built with [Astro](https://astro.build). Static
 output, deployed to GitHub Pages.
+
+Live: [tomerramk.github.io](https://tomerramk.github.io)
 
 ## Stack
 
