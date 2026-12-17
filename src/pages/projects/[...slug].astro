@@ -15,7 +15,8 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { project } = Astro.props;
-const { title, description, date, tags, link, repo, coverImage } = project.data;
+const { title, description, date, tags, link, repo, coverImage, coverVideo } =
+	project.data;
 const { Content } = await render(project);
 ---
 
@@ -27,7 +28,7 @@ const { Content } = await render(project);
 	tags={tags ? [...tags] : undefined}
 	image={coverImage}
 >
-	<article>
+	<article class="@container">
 		<header class="mb-8">
 			<a
 				href={url("/projects")}
@@ -80,6 +81,8 @@ const { Content } = await render(project);
 				{/* Hero image: eager + high priority, it is the LCP element. */}
 				<CoverImage
 					src={coverImage}
+					video={coverVideo}
+					play="auto"
 					alt={`Cover image for ${title}`}
 					title={title}
 					aspect="16 / 9"

@@ -221,6 +221,17 @@ collections:
         choose_url: false
         hint: Uploaded images are converted to WebP and capped at 2048px automatically.
 
+      - name: coverVideo
+        label: Cover video
+        widget: file
+        required: false
+        choose_url: false
+        accept: video/mp4,video/webm
+        hint:
+          Optional. Plays in place of the cover image, which is still needed as
+          its first frame and for link previews. Keep it short, muted and under a
+          few MB.
+
       - name: featured
         label: Featured on the home page
         widget: boolean

@@ -22,6 +22,7 @@ const projects = defineCollection({
 		link: optionalUrl,
 		repo: optionalUrl,
 		coverImage: optionalString,
+		coverVideo: optionalString,
 		featured: z.boolean().default(false),
 	}),
 });

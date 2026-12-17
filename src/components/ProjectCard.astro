@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { project, eager = false, index = 0 } = Astro.props;
-const { title, description, date, tags, link, repo, coverImage } = project.data;
+const { title, description, date, tags, link, repo, coverImage, coverVideo } =
+	project.data;
 const href = url(`/projects/${project.id}`);
 
 const animationDelay = `${Math.min(index, 8) * 45}ms`;
@@ -25,6 +26,8 @@ const animationDelay = `${Math.min(index, 8) * 45}ms`;
 >
 	<CoverImage
 		src={coverImage}
+		video={coverVideo}
+		play="hover"
 		alt=""
 		title={title}
 		aspect="16 / 10"

@@ -280,6 +280,15 @@
 	max-width: var(--site-measure);
 }
 
+/* Lets one block inside measure-width body copy (an image gallery, say) span
+   the full container instead. The page's <article> is the size container, so
+   100cqi is the container width and the block still starts at the text's left
+   edge. */
+@utility breakout {
+	width: 100cqi;
+	max-width: none;
+}
+
 /* ---------------------------------------------------------------------------
    Markdown body
 
