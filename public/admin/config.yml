@@ -141,7 +141,6 @@ singletons:
             label: Items
             widget: list
             required: true
-            allow_add: true
 
       - name: body
         label: Bio
@@ -193,7 +192,6 @@ collections:
         label: Tags
         widget: list
         required: false
-        allow_add: true
         hint: Drives the tag filter on /projects.
 
       - name: link
@@ -272,7 +270,6 @@ collections:
         label: Tags
         widget: list
         required: false
-        allow_add: true
 
       - name: coverImage
         label: Cover image
