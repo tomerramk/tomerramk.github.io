@@ -1,9 +1,11 @@
 ---
 import { url } from "../lib/url";
 import { getSiteSettings } from "../lib/settings";
+import { hasArticles } from "../lib/articles";
 
 const year = new Date().getFullYear();
 const settings = await getSiteSettings();
+const showArticles = await hasArticles();
 ---
 
 <footer class="mt-20 border-t border-border safe-bottom">
@@ -26,14 +28,18 @@ const settings = await getSiteSettings();
 					</li>
 				))
 			}
-			<li>
-				<a
-					href={url("/rss.xml")}
-					class="tap-target rounded-md px-2 no-underline transition-colors hover:bg-surface hover:text-fg"
-				>
-					RSS
-				</a>
-			</li>
+			{
+				showArticles && (
+					<li>
+						<a
+							href={url("/rss.xml")}
+							class="tap-target rounded-md px-2 no-underline transition-colors hover:bg-surface hover:text-fg"
+						>
+							RSS
+						</a>
+					</li>
+				)
+			}
 		</ul>
 	</div>
 </footer>

@@ -8,6 +8,7 @@ import { SITE } from "../consts";
 import { url } from "../lib/url";
 import { pageFade } from "../lib/transitions";
 import { getSiteSettings } from "../lib/settings";
+import { hasArticles } from "../lib/articles";
 
 interface Props {
 	title: string;
@@ -23,6 +24,7 @@ const { title, description, image, type, publishedTime, tags, noindex } =
 	Astro.props;
 
 const settings = await getSiteSettings();
+const showArticles = await hasArticles();
 ---
 
 <!doctype html>
@@ -37,12 +39,16 @@ const settings = await getSiteSettings();
 
 		<link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
 		<link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />
-		<link
-			rel="alternate"
-			type="application/rss+xml"
-			title={`${settings.title} — Articles`}
-			href={new URL("rss.xml", Astro.site).href}
-		/>
+		{
+			showArticles && (
+				<link
+					rel="alternate"
+					type="application/rss+xml"
+					title={`${settings.title} — Articles`}
+					href={new URL("rss.xml", Astro.site).href}
+				/>
+			)
+		}
 
 		<script is:inline>
 			(function () {

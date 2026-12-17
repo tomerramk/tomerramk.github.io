@@ -1,15 +1,13 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { getCollection } from "astro:content";
 import { SITE } from "../consts";
+import { getArticles } from "../lib/articles";
 import { getSiteSettings } from "../lib/settings";
 
 export async function GET(context: APIContext) {
 	const settings = await getSiteSettings();
 
-	const articles = (await getCollection("articles")).sort(
-		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-	);
+	const articles = await getArticles();
 
 	return rss({
 		title: `${settings.title} — Articles`,

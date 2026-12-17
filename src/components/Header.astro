@@ -5,10 +5,16 @@ import { isActive, url } from "../lib/url";
 import ThemeToggle from "./ThemeToggle";
 import { getSiteSettings } from "../lib/settings";
 import { Icon } from "astro-icon/components";
+import { hasArticles } from "../lib/articles";
 
 const pathname = Astro.url.pathname;
 
 const settings = await getSiteSettings();
+
+const showArticles = await hasArticles();
+const navLinks = NAV_LINKS.filter(
+	(item) => showArticles || item.href !== "/articles",
+);
 ---
 
 <header
@@ -30,7 +36,7 @@ const settings = await getSiteSettings();
 		<nav aria-label="Main" class="hidden md:block">
 			<ul class="flex items-center gap-1">
 				{
-					NAV_LINKS.map((item) => (
+					navLinks.map((item) => (
 						<li>
 							<a
 								href={url(item.href)}
@@ -97,7 +103,7 @@ const settings = await getSiteSettings();
 	>
 		<ul class="container-site py-2 safe-x">
 			{
-				NAV_LINKS.map((item) => (
+				navLinks.map((item) => (
 					<li>
 						<a
 							href={url(item.href)}

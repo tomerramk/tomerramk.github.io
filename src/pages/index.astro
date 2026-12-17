@@ -4,6 +4,7 @@ import ArticleCard from "../components/ArticleCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Layout from "../layouts/Layout.astro";
 import { url } from "../lib/url";
+import { getArticles } from "../lib/articles";
 import { getSiteSettings } from "../lib/settings";
 import { Icon } from "astro-icon/components";
 
@@ -22,9 +23,7 @@ const allProjects = (await getCollection("projects")).sort(
 const featured = allProjects.filter((p) => p.data.featured);
 const showcase = (featured.length > 0 ? featured : allProjects).slice(0, 3);
 
-const recentArticles = (await getCollection("articles"))
-	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-	.slice(0, 4);
+const recentArticles = (await getArticles()).slice(0, 4);
 ---
 
 <Layout title={settings.title} description={settings.description}>
