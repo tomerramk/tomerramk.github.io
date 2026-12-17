@@ -45,46 +45,38 @@ const animationDelay = `${Math.min(index, 8) * 45}ms`;
 
 		<p class="m-0 flex-1 text-sm leading-relaxed text-muted">{description}</p>
 
-		{
-			tags && tags.length > 0 && (
-				<ul class="flex flex-wrap gap-1.5">
-					{tags.map((tag) => (
-						<li class="rounded-full border border-border px-2 py-0.5 text-xs text-muted">
-							{tag}
-						</li>
-					))}
-				</ul>
-			)
-		}
+		{tags && tags.length > 0 && (
+			<ul class="flex flex-wrap gap-1.5">
+				{tags.map((tag) => (
+					<li class="rounded-full border border-border px-2 py-0.5 text-xs text-muted">
+						{tag}
+					</li>
+				))}
+			</ul>
+		)}
 
-		<div
-			class="relative z-10 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-faint"
-		>
+		<div class="relative z-10 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-faint">
 			<FormattedDate date={date} />
-			{
-				link && (
-					<a
-						href={link}
-						rel="noopener noreferrer"
-						target="_blank"
-						class="-my-2 tap-target px-1 no-underline hover:text-fg hover:underline"
-					>
-						Live
-					</a>
-				)
-			}
-			{
-				repo && (
-					<a
-						href={repo}
-						rel="noopener noreferrer"
-						target="_blank"
-						class="-my-2 tap-target px-1 no-underline hover:text-fg hover:underline"
-					>
-						Source
-					</a>
-				)
-			}
+			{link && (
+				<a
+					href={link}
+					rel="noopener noreferrer"
+					target="_blank"
+					class="-my-2 tap-target px-1 no-underline hover:text-fg hover:underline"
+				>
+					Live
+				</a>
+			)}
+			{repo && (
+				<a
+					href={repo}
+					rel="noopener noreferrer"
+					target="_blank"
+					class="-my-2 tap-target px-1 no-underline hover:text-fg hover:underline"
+				>
+					Source
+				</a>
+			)}
 		</div>
 	</div>
 </article>

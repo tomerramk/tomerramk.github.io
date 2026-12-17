@@ -69,102 +69,96 @@ const uid = Math.random().toString(36).slice(2, 9);
 	style={`aspect-ratio: ${aspect};`}
 	data-cover-wrapper={skeleton && src ? "" : undefined}
 >
-	{
-		skeleton && src && (
-			<div
-				data-cover-skeleton
-				aria-hidden="true"
-				class="absolute inset-0 animate-pulse bg-surface transition-opacity duration-300"
+	{skeleton && src && (
+		<div
+			data-cover-skeleton
+			aria-hidden="true"
+			class="absolute inset-0 animate-pulse bg-surface transition-opacity duration-300"
+		/>
+	)}
+
+	{src ? (
+		local ? (
+			<Image
+				src={local}
+				alt={alt}
+				widths={widths}
+				sizes={sizes}
+				format="webp"
+				quality={72}
+				loading={loading}
+				decoding={loading === "eager" ? "sync" : "async"}
+				fetchpriority={fetchpriority}
+				class={imageClass}
+			/>
+		) : (
+			<img
+				src={src}
+				alt={alt}
+				loading={loading}
+				decoding={loading === "eager" ? "sync" : "async"}
+				fetchpriority={fetchpriority}
+				sizes={sizes}
+				class={imageClass}
 			/>
 		)
-	}
-
-	{
-		src ? (
-			local ? (
-				<Image
-					src={local}
-					alt={alt}
-					widths={widths}
-					sizes={sizes}
-					format="webp"
-					quality={72}
-					loading={loading}
-					decoding={loading === "eager" ? "sync" : "async"}
-					fetchpriority={fetchpriority}
-					class={imageClass}
-				/>
-			) : (
-				<img
-					src={src}
-					alt={alt}
-					loading={loading}
-					decoding={loading === "eager" ? "sync" : "async"}
-					fetchpriority={fetchpriority}
-					sizes={sizes}
-					class={imageClass}
-				/>
-			)
-		) : (
-			<svg
-				viewBox="0 0 400 250"
-				preserveAspectRatio="xMidYMid slice"
-				role="img"
-				aria-label={alt}
-				class="absolute inset-0 h-full w-full"
-			>
-				<defs>
-					<linearGradient
-						id={`cover-grad-${uid}`}
-						x1="0%"
-						y1="0%"
-						x2="100%"
-						y2="100%"
-					>
-						<stop offset="0%" stop-color="var(--color-fg)" stop-opacity="0.1" />
-						<stop offset="100%" stop-color="var(--color-fg)" stop-opacity="0" />
-					</linearGradient>
-					<pattern
-						id={`cover-grid-${uid}`}
-						width="25"
-						height="25"
-						patternUnits="userSpaceOnUse"
-					>
-						<path
-							d="M 25 0 L 0 0 0 25"
-							fill="none"
-							stroke="var(--color-border)"
-							stroke-width="1"
-						/>
-					</pattern>
-				</defs>
-				<rect width="100%" height="100%" fill={`url(#cover-grid-${uid})`} />
-				<rect width="100%" height="100%" fill={`url(#cover-grad-${uid})`} />
-				<text
-					x="50%"
-					y="52%"
-					text-anchor="middle"
-					dominant-baseline="central"
-					font-family="ui-sans-serif, system-ui, sans-serif"
-					font-weight="700"
-					font-size="120"
-					fill="var(--color-fg)"
-					opacity="0.85"
+	) : (
+		<svg
+			viewBox="0 0 400 250"
+			preserveAspectRatio="xMidYMid slice"
+			role="img"
+			aria-label={alt}
+			class="absolute inset-0 h-full w-full"
+		>
+			<defs>
+				<linearGradient
+					id={`cover-grad-${uid}`}
+					x1="0%"
+					y1="0%"
+					x2="100%"
+					y2="100%"
 				>
-					{letter}
-				</text>
-			</svg>
-		)
-	}
+					<stop offset="0%" stop-color="var(--color-fg)" stop-opacity="0.1" />
+					<stop offset="100%" stop-color="var(--color-fg)" stop-opacity="0" />
+				</linearGradient>
+				<pattern
+					id={`cover-grid-${uid}`}
+					width="25"
+					height="25"
+					patternUnits="userSpaceOnUse"
+				>
+					<path
+						d="M 25 0 L 0 0 0 25"
+						fill="none"
+						stroke="var(--color-border)"
+						stroke-width="1"
+					/>
+				</pattern>
+			</defs>
+			<rect width="100%" height="100%" fill={`url(#cover-grid-${uid})`} />
+			<rect width="100%" height="100%" fill={`url(#cover-grad-${uid})`} />
+			<text
+				x="50%"
+				y="52%"
+				text-anchor="middle"
+				dominant-baseline="central"
+				font-family="ui-sans-serif, system-ui, sans-serif"
+				font-weight="700"
+				font-size="120"
+				fill="var(--color-fg)"
+				opacity="0.85"
+			>
+				{letter}
+			</text>
+		</svg>
+	)}
 </div>
 
-{
-	isUpload && import.meta.env.DEV && (
-		<span class="sr-only-focusable">
-			Cover served unoptimised from public/: {src}
-		</span>
-	)
-}
+{isUpload && import.meta.env.DEV && (
+	<span class="sr-only-focusable">
+		Cover served unoptimised from public/: {src}
+	</span>
+)}
 
 <script is:inline data-astro-rerun>
 	document.querySelectorAll("[data-cover-wrapper]").forEach((wrapper) => {

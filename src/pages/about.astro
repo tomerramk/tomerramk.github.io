@@ -24,46 +24,42 @@ const { Content: Bio } = await render(aboutEntry);
 		<Bio />
 	</div>
 
-	{
-		skills.length > 0 && (
-			<section class="mt-12" aria-labelledby="skills-heading">
-				<h2 id="skills-heading">Skills</h2>
+	{skills.length > 0 && (
+		<section class="mt-12" aria-labelledby="skills-heading">
+			<h2 id="skills-heading">Skills</h2>
 
-				<dl class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-					{skills.map((section) => (
-						<div>
-							<dt class="text-sm font-semibold tracking-wide text-faint uppercase">
-								{section.group}
-							</dt>
-							<dd class="mt-2 ml-0">
-								<ul class="flex flex-wrap gap-1.5">
-									{section.items.map((item) => (
-										<li class="rounded-full border border-border px-2.5 py-1 text-sm text-muted">
-											{item}
-										</li>
-									))}
-								</ul>
-							</dd>
-						</div>
-					))}
-				</dl>
-			</section>
-		)
-	}
+			<dl class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+				{skills.map((section) => (
+					<div>
+						<dt class="text-sm font-semibold tracking-wide text-faint uppercase">
+							{section.group}
+						</dt>
+						<dd class="mt-2 ml-0">
+							<ul class="flex flex-wrap gap-1.5">
+								{section.items.map((item) => (
+									<li class="rounded-full border border-border px-2.5 py-1 text-sm text-muted">
+										{item}
+									</li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+	)}
 
 	<section class="mt-12" aria-labelledby="contact-heading">
 		<h2 id="contact-heading">Get in touch</h2>
 
 		<ul class="mt-4 flex flex-wrap gap-2">
-			{
-				settings.socialLinks.map((item) => (
-					<li>
-						<a href={item.href} rel="me noopener">
-							<Icon name={item.icon} class="size-8 hover:scale-110" />
-						</a>
-					</li>
-				))
-			}
+			{settings.socialLinks.map((item) => (
+				<li>
+					<a href={item.href} rel="me noopener">
+						<Icon name={item.icon} class="size-8 hover:scale-110" />
+					</a>
+				</li>
+			))}
 		</ul>
 	</section>
 </Layout>

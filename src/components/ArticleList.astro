@@ -15,5 +15,7 @@ const { articles } = Astro.props;
 	description="Writing on software, systems, and the web."
 >
 	<h1 class="font-bold">Articles</h1>
-	{articles.map((article, i) => <ArticleCard article={article} index={i} />)}
+	{articles.map((article, i) => (
+		<ArticleCard article={article} index={i} />
+	))}
 </Layout>

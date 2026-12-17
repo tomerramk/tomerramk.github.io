@@ -39,16 +39,14 @@ const showArticles = await hasArticles();
 
 		<link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
 		<link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />
-		{
-			showArticles && (
-				<link
-					rel="alternate"
-					type="application/rss+xml"
-					title={`${settings.title} — Articles`}
-					href={new URL("rss.xml", Astro.site).href}
-				/>
-			)
-		}
+		{showArticles && (
+			<link
+				rel="alternate"
+				type="application/rss+xml"
+				title={`${settings.title} — Articles`}
+				href={new URL("rss.xml", Astro.site).href}
+			/>
+		)}
 
 		<script is:inline>
 			(function () {

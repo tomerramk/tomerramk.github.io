@@ -17,12 +17,8 @@ const navLinks = NAV_LINKS.filter(
 );
 ---
 
-<header
-	class="sticky top-0 z-50 border-b border-border bg-bg/85 safe-top backdrop-blur supports-backdrop-filter:bg-bg/70"
->
-	<div
-		class="container-site flex h-16 items-center justify-between gap-2 safe-x"
-	>
+<header class="sticky top-0 z-50 border-b border-border bg-bg/85 safe-top backdrop-blur supports-backdrop-filter:bg-bg/70">
+	<div class="container-site flex h-16 items-center justify-between gap-2 safe-x">
 		<div class="flex items-center gap-2">
 			<CodeXml size={24} class="size-6 text-fg" aria-hidden="true" />
 			<a
@@ -35,44 +31,38 @@ const navLinks = NAV_LINKS.filter(
 
 		<nav aria-label="Main" class="hidden md:block">
 			<ul class="flex items-center gap-1">
-				{
-					navLinks.map((item) => (
-						<li>
-							<a
-								href={url(item.href)}
-								aria-current={
-									isActive(item.href, pathname) ? "page" : undefined
-								}
-								class:list={[
-									"tap-target rounded-md px-3 text-sm no-underline transition-colors hover:bg-surface",
-									isActive(item.href, pathname)
-										? "font-medium text-fg"
-										: "text-muted hover:text-fg",
-								]}
-							>
-								{item.label}
-							</a>
-						</li>
-					))
-				}
+				{navLinks.map((item) => (
+					<li>
+						<a
+							href={url(item.href)}
+							aria-current={isActive(item.href, pathname) ? "page" : undefined}
+							class:list={[
+								"tap-target rounded-md px-3 text-sm no-underline transition-colors hover:bg-surface",
+								isActive(item.href, pathname)
+									? "font-medium text-fg"
+									: "text-muted hover:text-fg",
+							]}
+						>
+							{item.label}
+						</a>
+					</li>
+				))}
 			</ul>
 		</nav>
 
 		<div class="flex items-center gap-1">
-			{
-				settings.socialLinks
-					.filter((item) => item.label === "GitHub")
-					.map((item) => (
-						<a
-							href={item.href}
-							rel="me noopener"
-							aria-label={item.label}
-							class="tap-target rounded-md p-2 text-muted transition-colors hover:bg-surface hover:text-fg"
-						>
-							<Icon name={item.icon} class="size-6" />
-						</a>
-					))
-			}
+			{settings.socialLinks
+				.filter((item) => item.label === "GitHub")
+				.map((item) => (
+					<a
+						href={item.href}
+						rel="me noopener"
+						aria-label={item.label}
+						class="tap-target rounded-md p-2 text-muted transition-colors hover:bg-surface hover:text-fg"
+					>
+						<Icon name={item.icon} class="size-6" />
+					</a>
+				))}
 
 			<ThemeToggle client:idle />
 
@@ -102,25 +92,23 @@ const navLinks = NAV_LINKS.filter(
 		class="border-t border-border bg-bg safe-bottom md:hidden"
 	>
 		<ul class="container-site py-2 safe-x">
-			{
-				navLinks.map((item) => (
-					<li>
-						<a
-							href={url(item.href)}
-							data-nav-link
-							aria-current={isActive(item.href, pathname) ? "page" : undefined}
-							class:list={[
-								"flex min-h-11 items-center rounded-md px-2 text-base no-underline transition-colors hover:bg-surface",
-								isActive(item.href, pathname)
-									? "font-medium text-fg"
-									: "text-muted hover:text-fg",
-							]}
-						>
-							{item.label}
-						</a>
-					</li>
-				))
-			}
+			{navLinks.map((item) => (
+				<li>
+					<a
+						href={url(item.href)}
+						data-nav-link
+						aria-current={isActive(item.href, pathname) ? "page" : undefined}
+						class:list={[
+							"flex min-h-11 items-center rounded-md px-2 text-base no-underline transition-colors hover:bg-surface",
+							isActive(item.href, pathname)
+								? "font-medium text-fg"
+								: "text-muted hover:text-fg",
+						]}
+					>
+						{item.label}
+					</a>
+				</li>
+			))}
 		</ul>
 	</nav>
 </header>
