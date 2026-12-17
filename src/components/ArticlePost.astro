@@ -50,18 +50,20 @@ const { Content } = await render(article);
 				{description}
 			</p>
 
-			<div class="mt-8">
-				<CoverImage
-					src={coverImage}
-					alt={`Cover image for ${title}`}
-					title={title}
-					aspect="16 / 9"
-					loading="eager"
-					fetchpriority="high"
-					widths={[320, 480, 768, 1024, 1440]}
-					sizes="(min-width: 48rem) 48rem, 92vw"
-				/>
-			</div>
+			{coverImage && (
+				<div class="mt-8">
+					<CoverImage
+						src={coverImage}
+						alt={`Cover image for ${title}`}
+						title={title}
+						aspect="16 / 9"
+						loading="eager"
+						fetchpriority="high"
+						widths={[320, 480, 768, 1024, 1440]}
+						sizes="(min-width: 48rem) 48rem, 92vw"
+					/>
+				</div>
+			)}
 		</header>
 
 		<div class="prose-site prose prose-lg measure">

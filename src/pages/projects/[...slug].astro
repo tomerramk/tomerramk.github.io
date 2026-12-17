@@ -77,21 +77,23 @@ const { Content } = await render(project);
 				</ul>
 			)}
 
-			<div class="mt-8">
-				{/* Hero image: eager + high priority, it is the LCP element. */}
-				<CoverImage
-					src={coverImage}
-					video={coverVideo}
-					play="auto"
-					alt={`Cover image for ${title}`}
-					title={title}
-					aspect="16 / 9"
-					loading="eager"
-					fetchpriority="high"
-					widths={[320, 480, 768, 1024, 1440]}
-					sizes="(min-width: 48rem) 48rem, 92vw"
-				/>
-			</div>
+			{(coverImage || coverVideo) && (
+				<div class="mt-8">
+					{/* Hero image: eager + high priority, it is the LCP element. */}
+					<CoverImage
+						src={coverImage}
+						video={coverVideo}
+						play="auto"
+						alt={`Cover image for ${title}`}
+						title={title}
+						aspect="16 / 9"
+						loading="eager"
+						fetchpriority="high"
+						widths={[320, 480, 768, 1024, 1440]}
+						sizes="(min-width: 48rem) 48rem, 92vw"
+					/>
+				</div>
+			)}
 		</header>
 
 		<div class="prose-site prose prose-lg measure">
